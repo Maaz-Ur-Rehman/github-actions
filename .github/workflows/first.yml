@@ -3,19 +3,37 @@ name: First Workflow
 
 on: push
 
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
+#     steps: 
+#       - name: Simple Hello World
+#         run: echo "hello world" 
+#   test:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Print Hello World
+#         run: echo "hello world"
+#   deploy:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Print Hello World
+#         run: echo "hello world"
+
+
 jobs:
-  build:
+  check-files:
     runs-on: ubuntu-latest
-    steps: 
-      - name: Simple Hello World
-        run: echo "hello world" 
-  test:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target_file:
+          - index.html
+          - main.js
     steps:
-      - name: Print Hello World
-        run: echo "hello world"
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print Hello World
-        run: echo "hello world"
+      - name: Check my code
+        uses: actions/checkout@v7
+
+      - name: Check ${{ matrix.target_file }}
+        run: |
+          echo "Checking ${{ matrix.target_file }}"
+          test -f "${{ matrix.target_file }}"
